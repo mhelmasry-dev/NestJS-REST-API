@@ -29,7 +29,7 @@ export class ProductService {
     });
     return {
       message: 'done',
-      product: createdProduct, // إرجاع المنتج الذي تم إنشاؤه
+      product: createdProduct, 
     };
   }
 
@@ -63,7 +63,7 @@ export class ProductService {
         );
       }
       existingProduct.name = name;
-      isUpdated = true; // تعيين isUpdated إلى true بعد التحديث
+      isUpdated = true;
     }
 
     if (price) {
@@ -73,7 +73,7 @@ export class ProductService {
         );
       }
       existingProduct.price = price;
-      isUpdated = true; // تعيين isUpdated إلى true بعد التحديث
+      isUpdated = true; 
     }
 
     if (description) {
@@ -83,7 +83,7 @@ export class ProductService {
         );
       }
       existingProduct.description = description;
-      isUpdated = true; // تعيين isUpdated إلى true بعد التحديث
+      isUpdated = true; 
     }
 
     if (quantity) {
@@ -93,13 +93,13 @@ export class ProductService {
         );
       }
       existingProduct.quantity = quantity;
-      isUpdated = true; // تعيين isUpdated إلى true بعد التحديث
+      isUpdated = true; 
     }
 
-    // إذا تم تحديث أي حقل، قم بتحديث الـ updatedBy
+
     if (isUpdated) {
-      existingProduct.updatedBy = req.user._id; // تعيين updatedBy
-      const updatedProduct = await existingProduct.save(); // حفظ التغييرات
+      existingProduct.updatedBy = req.user._id; 
+      const updatedProduct = await existingProduct.save(); 
       return {
         message: 'Product successfully updated',
         updatedProduct,
@@ -107,7 +107,7 @@ export class ProductService {
     }
 
     return {
-      message: 'No changes were made to the product', // إذا لم يحدث أي تحديث
+      message: 'No changes were made to the product', 
     };
   }
 

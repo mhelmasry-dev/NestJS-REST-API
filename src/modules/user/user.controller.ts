@@ -18,7 +18,6 @@ export class UserController {
   constructor(private _UserService: UserService) {}
 
   @Get()
-  // @SetMetadata('roles', ['Admin'])
   @Roles(['Admin'])
   @UseGuards(CanActivate)
   getuser(@Req() req: any) {
@@ -30,14 +29,14 @@ export class UserController {
   @UseInterceptors(FileInterceptor('image'))
   async uploadImage(
     @UploadedFile() file: Express.Multer.File,
-    @Req() req: any, // هنا نمرر req الذي يحتوي على بيانات المستخدم
+    @Req() req: any, 
   ) {
     if (!file) {
       throw new BadRequestException('No file uploaded');
     }
 
     try {
-      return await this._UserService.profileImage(file, req); // تمرير req للمستخدم
+      return await this._UserService.profileImage(file, req);
     } catch (error) {
       throw new BadRequestException(`Error uploading image: ${error.message}`);
     }

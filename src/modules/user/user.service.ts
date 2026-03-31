@@ -6,7 +6,7 @@ export class UserService {
   constructor(private _CloudinaryService: CloudinaryService) {}
 
   getuser(req: any) {
-    return req.user; // إرجاع بيانات المستخدم
+    return req.user; 
   }
 
   async profileImage(file: Express.Multer.File, req: any): Promise<object> {
@@ -27,7 +27,7 @@ export class UserService {
       await user.save();
       return {
         message: 'Image uploaded successfully',
-        secure_url: result.secure_url, // إرجاع رابط الصورة الآمن
+        secure_url: result.secure_url,
       };
     } catch (error) {
       throw new BadRequestException(`Error uploading image: ${error.message}`);
